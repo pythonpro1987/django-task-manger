@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Your Tasks</h3>
+
+<a href="{% url 'task_create' %}">Create New Task</a>
+
+<ul>
+    {% for task in object_list %}
+        <li>
+            <a href="{% url 'task_detail' task.id %}">
+                {{ task.title }}
+            </a>
+
+            {% if task.completed %}
+                ✔ Completed
+            {% else %}
+                ❌ Not Completed
+            {% endif %}
+
+        </li>
+    {% empty %}
+        <li>No tasks available.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
